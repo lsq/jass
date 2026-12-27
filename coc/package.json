@@ -1,0 +1,248 @@
+{
+  "name": "@bratel/coc-jass",
+  "displayName": "JASS/vJass/Zinc Language Tools for coc.nvim",
+  "description": "完整的 JASS/vJass/Zinc 语言支持，包括语法高亮、代码补全、跳转定义、悬停提示、错误诊断、代码格式化等功能。支持 vJass 的库、结构、接口、模块、委托等特性，以及 Zinc 的 C-like 语法。QQ群:786204376",
+  "version": "1.9.24",
+  "publisher": "bratel",
+  "license": "MIT",
+  "keywords": [
+    "coc.nvim",
+    "jass",
+    "vjass",
+    "zinc",
+    "warcraft",
+    "war3",
+    "warcraft3",
+    "jasshelper",
+    "language-server"
+  ],
+  "engines": {
+    "coc": "^0.0.80"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Formatters"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lsq/jass"
+  },
+  "homepage": "https://github.com/lsq/jass",
+  "bugs": {
+    "url": "https://github.com/lsq/jass/issues"
+  },
+  "main": "./lib/provider/index.js",
+  "activationEvents": [
+    "*"
+  ],
+  "contributes": {
+    "configuration": {
+      "type": "object",
+      "title": "Jass",
+      "properties": {
+        "jass.diagnostic": {
+          "type": "boolean",
+          "default": true,
+          "description": "启用诊断支持。此设置优先于 jass.config.json 中的 diagnostics.enable。"
+        },
+        "jass.diagnostics.checkTypes": {
+          "type": "boolean",
+          "default": true,
+          "description": "启用类型检查。此设置优先于 jass.config.json 中的 diagnostics.checkTypes。"
+        },
+        "jass.diagnostics.checkUndefined": {
+          "type": "boolean",
+          "default": true,
+          "description": "启用未定义符号检查。此设置优先于 jass.config.json 中的 diagnostics.checkUndefined。"
+        },
+        "jass.diagnostics.checkUnused": {
+          "type": "boolean",
+          "default": false,
+          "description": "启用未使用符号检查。此设置优先于 jass.config.json 中的 diagnostics.checkUnused。"
+        },
+        "jass.diagnostics.checkArrayBounds": {
+          "type": "boolean",
+          "default": true,
+          "description": "启用数组越界检查。此设置优先于 jass.config.json 中的 diagnostics.checkArrayBounds。"
+        },
+        "jass.diagnostics.severity.errors": {
+          "type": "string",
+          "default": "error",
+          "enum": [
+            "error",
+            "warning",
+            "information",
+            "hint"
+          ],
+          "description": "错误级别的诊断显示严重程度。此设置优先于 jass.config.json。"
+        },
+        "jass.diagnostics.severity.warnings": {
+          "type": "string",
+          "default": "warning",
+          "enum": [
+            "error",
+            "warning",
+            "information",
+            "hint"
+          ],
+          "description": "警告级别的诊断显示严重程度。此设置优先于 jass.config.json。"
+        },
+        "jass.literal.completion": {
+          "type": "boolean",
+          "default": false,
+          "description": "启用字面值补全建议（字符串、数字、四字码）。默认：关闭，以减少干扰。"
+        },
+        "jass.literal.hover": {
+          "type": "boolean",
+          "default": true,
+          "description": "启用字面值悬停提示和定义跳转（API、函数、变量、字符串、数字、四字码）。默认：开启。"
+        },
+        "jass.hint": {
+          "type": "boolean",
+          "default": false,
+          "description": "启用函数参数和方法调用的提示支持。这是一项实验性功能。"
+        },
+        "jass.apiVersion": {
+          "type": "string",
+          "default": "off",
+          "enum": [
+            "off",
+            "1.20",
+            "1.24",
+            "1.26a",
+            "1.27",
+            "1.27a",
+            "1.28f",
+            "1.29",
+            "1.30",
+            "1.31",
+            "1.32",
+            "1.33",
+            "1.36",
+            "2.00",
+            "2.02",
+            "2.03",
+            "2.04",
+            "3.00",
+            "3.01"
+          ],
+          "markdownDescription": "用于补全行为的魔兽争霸 III API 版本偏好。在旧版本（`1.20/1.24/1.26a/1.27/1.27a`）中，`@since` 标记晚于所选版本的 API 将被过滤掉。在其他版本中，较新的 API 将降低优先级。没有版本标记的项目保持不变。"
+        },
+        "jass.compiler.pjassPath": {
+          "type": "string",
+          "format": "file",
+          "default": "",
+          "description": "pjass.exe 路径（用于 JASS 语法检查）。留空则使用扩展内置版本。",
+          "scope": "machine"
+        },
+        "jass.compiler.commonJ": {
+          "type": "string",
+          "format": "file",
+          "default": "",
+          "description": "common.j 路径（用于显示中文 API 注释）。留空则使用扩展内置版本。",
+          "scope": "machine"
+        },
+        "jass.compiler.blizzardJ": {
+          "type": "string",
+          "format": "file",
+          "default": "",
+          "description": "Blizzard.j 路径（用于显示中文 API 注释）。留空则使用扩展内置版本。",
+          "scope": "machine"
+        },
+        "jass.compiler.commonAi": {
+          "type": "string",
+          "format": "file",
+          "default": "",
+          "description": "common.ai 路径（用于显示中文 API 注释）。留空则使用扩展内置版本。",
+          "scope": "machine"
+        },
+        "jass.compiler.checkCommonJ": {
+          "type": "string",
+          "format": "file",
+          "default": "",
+          "description": "编译检查用的 common.j 路径。留空则使用 jass.compiler.commonJ 路径。",
+          "scope": "machine"
+        },
+        "jass.compiler.checkBlizzardJ": {
+          "type": "string",
+          "format": "file",
+          "default": "",
+          "description": "编译检查用的 Blizzard.j 路径。留空则使用 jass.compiler.blizzardJ 路径。",
+          "scope": "machine"
+        },
+        "jass.compiler.checkCommonAi": {
+          "type": "string",
+          "format": "file",
+          "default": "",
+          "description": "编译检查用的 common.ai 路径。留空则使用 jass.compiler.commonAi 路径。",
+          "scope": "machine"
+        },
+        "jass.additionalExtensions": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "description": "额外识别的 JASS 文件格式（不含点，如 \"lua\"、\"eai\" 等）。添加后这些扩展名的文件会被当作 JASS 文件处理，支持语法高亮、悬停提示、跳转定义等功能。修改后需重新加载窗口生效。"
+        },
+        "jass.lsp": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "**实验性功能，默认开启**。启用后，悬停提示（hover）、错误诊断（diagnostics）等语言特性改由扩展内置的 `static/` 目录下语言服务器（Windows 为 `ydwe-compiler.exe`，Linux 为 `ydwe-compiler`）接管；关闭时使用扩展自带的 TypeScript 实现。\n\n服务端不可用（二进制缺失、未启用 `lsp` 功能、启动失败或中途退出）时会自动回落到内置实现，并在输出通道 `JASS Language Server` 记录原因。"
+        },
+        "jass.lspTraceServer": {
+          "type": "string",
+          "default": "off",
+          "enum": [
+            "off",
+            "messages",
+            "verbose"
+          ],
+          "markdownDescription": "语言服务器的 JSON-RPC 通信日志级别。设为 `verbose` 后可在「输出 → JASS Language Server」面板查看报文。\n\n注意：coc.nvim 的配置模型中 `jass.lsp` 是布尔值，不能再声明子键 `jass.lsp.trace.server`（会触发 “Conflict configuration” 警告），因此 coc 端使用 `jass.lspTraceServer`。"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "jass.restartLspServer",
+        "title": "JASS: Restart Language Server (ydwe-compiler)"
+      },
+      {
+        "command": "jass.showLspOutput",
+        "title": "JASS: Show Language Server Log"
+      },
+      {
+        "command": "jass.showCacheStats",
+        "title": "JASS: Show Cache Statistics"
+      },
+      {
+        "command": "jass.createConfigFile",
+        "title": "JASS: Create jass.config.json"
+      },
+      {
+        "command": "jass.openReplacementSymbol",
+        "title": "JASS: Open Replacement Symbol"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "stage": "node scripts/stage-assets.js",
+    "verify": "node scripts/verify-package.js",
+    "smoke": "node scripts/smoke-test.js",
+    "prepack": "node scripts/stage-assets.js && node scripts/build.js"
+  },
+  "files": [
+    "lib",
+    "static",
+    "README.md"
+  ],
+  "dependencies": {},
+  "devDependencies": {
+    "coc.nvim": "^0.0.83-next.9",
+    "esbuild": "^0.25.0",
+    "typescript": "^4.9.4",
+    "@types/node": "^14.14.31"
+  }
+}

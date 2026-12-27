@@ -22,6 +22,16 @@ npm install
 3. 搜索 "JASS/vJass/Zinc Language Tools"
 4. 点击安装
 
+### 在 coc.nvim 中使用
+
+本仓库也提供 coc.nvim 扩展（源码在 `coc/`，由 GitHub Actions 构建）：
+
+```vim
+:CocInstall https://github.com/lsq/jass/releases/download/coc-v1.9.24/bratel-coc-jass-1.9.24.tgz
+```
+
+详细安装与配置说明见 [coc/README.md](coc/README.md)。
+
 ### 配置说明
 
 扩展支持通过 `jass.config.json` 配置文件自定义各种选项。配置文件应放在工作区根目录。

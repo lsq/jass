@@ -22,6 +22,16 @@ npm install
 - Workspace symbol support
 - JASS compile check (powered by `pjass.exe`) with three modes via the editor right-click `JASS` submenu (trigger / custom library / AI script)
 
+## coc.nvim
+
+A coc.nvim extension is also provided under [`coc/`](coc/README.md) and built by GitHub Actions:
+
+```vim
+:CocInstall https://github.com/lsq/jass/releases/download/coc-v1.9.24/bratel-coc-jass-1.9.24.tgz
+```
+
+See [coc/README.md](coc/README.md) for installation and configuration details.
+
 ## Configuration
 
 This extension supports two configuration layers:

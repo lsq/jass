@@ -1,0 +1,107 @@
+name: Build coc.nvim Extension
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master, main]
+    paths:
+      - "coc/**"
+      - "src/**"
+      - "static/common.j"
+      - "static/blizzard.j"
+      - "static/common.ai"
+      - "static/DzAPI.j"
+      - "static/war3map.j"
+      - "static/AIScripts.ai"
+      - "static/Cheats.j"
+      - "static/InitCheats.j"
+      - "static/numbers.jass"
+      - "static/presets.jass"
+      - "static/strings.jass"
+      - "static/ydwe-compiler"
+      - "static/ydwe-compiler.exe"
+      - ".github/workflows/build-coc.yml"
+    tags:
+      - "coc-v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install coc extension dependencies
+        working-directory: coc
+        run: npm ci
+
+      - name: Stage bundled assets
+        working-directory: coc
+        run: npm run stage
+
+      - name: Build coc extension
+        working-directory: coc
+        run: npm run build
+
+      - name: Verify build
+        working-directory: coc
+        run: npm run verify
+
+      - name: Smoke test (native providers)
+        working-directory: coc
+        run: npm run smoke
+
+      - name: Smoke test (LSP mode)
+        working-directory: coc
+        env:
+          SMOKE_LSP: "1"
+        run: npm run smoke
+
+      - name: Pack npm tarball
+        id: pack
+        working-directory: coc
+        run: |
+          PACK_OUTPUT=$(npm pack)
+          TARBALL=$(echo "$PACK_OUTPUT" | tail -n 1)
+          echo "tarball=coc/${TARBALL}" >> "$GITHUB_OUTPUT"
+          echo "Packed: coc/${TARBALL}"
+
+      - name: Verify packed tarball
+        working-directory: .
+        run: node coc/scripts/verify-package.js "${{ steps.pack.outputs.tarball }}"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bratel-coc-jass-${{ github.run_number }}
+          path: ${{ steps.pack.outputs.tarball }}
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/coc-v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ steps.pack.outputs.tarball }}
+          generate_release_notes: true
+
+      - name: Publish to npm (optional)
+        if: startsWith(github.ref, 'refs/tags/coc-v')
+        working-directory: coc
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NPM_TOKEN" ]; then
+            echo "NPM_TOKEN is not configured; skipping npm publish."
+            exit 0
+          fi
+          npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
+          npm publish --access public
