@@ -399,9 +399,9 @@ export class Lexer implements ILexer {
         const endColumn = this.column;
         const endPos = this.position;
 
-        // 检查是否为关键字（不区分大小写）
-        const lowerValue = value.toLowerCase();
-        const keywordIndex = Token.TokenTexts.findIndex(k => k.toLowerCase() === lowerValue);
+        // 检查是否为关键字（JASS 关键字区分大小写）
+        // 例如部分地图会使用 IF / If / OR 作为变量名，它们必须保持为标识符。
+        const keywordIndex = Token.TokenTexts.indexOf(value);
         let type: TokenType;
         if (keywordIndex !== -1) {
             // 映射到对应的 TokenType

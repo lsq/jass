@@ -89,7 +89,7 @@ export function isVjassKeyword(identifier: string): boolean {
         'zinc', 'endzinc', 'novjass', 'endnovjass',
         'inject', 'endinject'
     ]);
-    return keywords.has(identifier.toLowerCase());
+    return keywords.has(identifier);
 }
 
 /**

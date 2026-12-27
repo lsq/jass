@@ -24,3 +24,6 @@ out/test/**
 vsc-extension-quickstart.md
 # LSP 排障探测脚本（开发期工具，不随扩展发布）
 test-lsp-probe.js
+
+# coc.nvim extension source/build (not part of the VS Code extension)
+coc/**

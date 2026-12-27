@@ -14,3 +14,8 @@ src/test
 .creator/
 .cursor/
 .workbuddy/
+# coc.nvim extension build artifacts
+coc/node_modules/
+coc/lib/
+coc/static/
+coc/*.tgz
